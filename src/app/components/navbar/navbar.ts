@@ -83,16 +83,16 @@ export class NavbarComponent implements OnInit {
     
     switch(optionId) {
       case 'profile':
-        // Navigate to profile
+        
         break;
       case 'settings':
-        // Navigate to settings
+        
         break;
       case 'billing':
-        // Navigate to billing
+        
         break;
       case 'help':
-        // Navigate to help
+        
         break;
       case 'logout':
         this.authService.logout().subscribe();

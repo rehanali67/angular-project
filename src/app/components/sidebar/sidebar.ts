@@ -32,10 +32,10 @@ export class SidebarComponent {
     },
     { id: 'booking', label: 'Booking', icon: 'bx-bar-chart-alt-2', badge: null },
     { id: 'users', label: 'Users', icon: 'bx-user', badge: '12' },
-    { id: 'products', label: 'Products', icon: 'bx-package', badge: null },
-    { id: 'orders', label: 'Orders', icon: 'bx-shopping-bag', badge: '5' },
-    { id: 'messages', label: 'Messages', icon: 'bx-message-dots', badge: '3' },
-    { id: 'calendar', label: 'Calendar', icon: 'bx-calendar', badge: null },
+    { id: 'recipies', label: 'Recipies', icon: 'bx-package', badge: null },
+    { id: 'posts', label: 'Posts', icon: 'bx-shopping-bag', badge: '5' },
+    { id: 'search', label: 'Search', icon: 'bx-message-dots', badge: '3' },
+    { id: 'hero', label: 'Hero', icon: 'bx-calendar', badge: null },
     { id: 'tasks', label: 'Tasks', icon: 'bx-task', badge: null }
   ];
 

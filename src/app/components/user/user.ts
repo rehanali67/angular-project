@@ -5,7 +5,7 @@ import { Component, computed, input, signal, TemplateRef, viewChild } from '@ang
   selector: 'app-user',
   imports: [CommonModule],
   templateUrl: './user.html',
-  styleUrl: './user.css'
+  
 })
 export class User {
   isAdmin = input(false);

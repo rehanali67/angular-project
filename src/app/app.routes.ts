@@ -21,6 +21,37 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/booking/booking.component').then(c => c.BookingComponent),
       },
+      {
+        path: 'chat',
+        loadComponent: () =>
+          import('./components/chat/chat').then(c => c.Chat),
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./components/users/users').then(c => c.Users),
+      },
+      {
+        path: 'recipies',
+        loadComponent: () =>
+          import('./components/recipies/recipies').then(c => c.RecipiesComponent),
+      },
+      {
+        path: 'posts',
+        loadComponent: () =>
+          import('./components/posts/posts').then(c => c.Posts),
+      },
+      {
+        path: 'search',
+        loadComponent: () =>
+          import('./components/search/search').then(c => c.Search),
+      },
+      {
+        path: 'hero',
+        loadComponent: () =>
+          import('./components/hero/hero').then(c => c.Hero),
+      }
+      
     ],
   },
   {
