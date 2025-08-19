@@ -1,0 +1,37 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+  @for (recipy of recipes; track recipy.id) {
+    <div class="bg-white rounded-2xl shadow-md p-4 border hover:shadow-lg transition">
+      <img [src]="recipy.image" alt="{{recipy.name}}" class="rounded-xl w-full h-48 object-cover mb-4" />
+      
+      <h2 class="text-xl font-bold mb-2">{{ recipy.name }}</h2>
+      
+      <p class="text-gray-600 text-sm mb-1"><strong>Difficulty:</strong> {{ recipy.difficulty }}</p>
+      <p class="text-gray-600 text-sm mb-1"><strong>Cuisine:</strong> {{ recipy.cuisine }}</p>
+      <p class="text-gray-600 text-sm mb-1"><strong>Prep Time:</strong> {{ recipy.prepTimeMinutes }} mins</p>
+      <p class="text-gray-600 text-sm mb-1"><strong>Cook Time:</strong> {{ recipy.cookTimeMinutes }} mins</p>
+      <p class="text-gray-600 text-sm mb-1"><strong>Calories/Serving:</strong> {{ recipy.caloriesPerServing }}</p>
+
+      <p class="mt-2 text-gray-800 text-sm">
+        <strong>Ingredients:</strong>
+        <ul class="list-disc ml-5">
+          @for (item of recipy.ingredients; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+    
+
+      <p class="mt-2 text-gray-800 text-sm">
+        <strong>Instructions:</strong>
+        <ol class="list-decimal ml-5">
+          @for (step of recipy.instructions; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+    <button (click)="addToCart(recipy)" class="relative py-3 px-2 rounded-2xl my-10 bottom-0 bg-black text-white">Add to cart</button>
+    <button (click)="deleteItem(recipy)" class="relative py-3 px-2 rounded-2xl my-10 bottom-0 bg-black text-white">Delete item</button>
+    </div>
+
+    
+
+  }
+</div>

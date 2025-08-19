@@ -1,0 +1,145 @@
+ <!-- Navbar -->
+    <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-4 shadow-sm relative z-20">
+      <!-- Left Section -->
+      <div class="flex items-center space-x-4">
+        <!-- Hamburger Menu (Always visible for Gmail-like experience) -->
+        <button
+          (click)="onToggleSidebar()"
+          class="h-10 w-10 flex items-center justify-center rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-200"
+          [title]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+        >
+          <i class="bx bx-menu text-xl"></i>
+        </button>
+
+        <!-- App Title/Search -->
+        <div class="flex items-center space-x-3">
+          @if (isMobile) {
+            <h1 class="text-lg font-semibold text-gray-800 select-none">{{ currentPageTitle }}</h1>
+          } @else {
+            <div class="flex items-center space-x-4">
+              <h1 class="text-lg font-semibold text-gray-800 select-none">{{ currentPageTitle }}</h1>
+              <!-- Optional: Add search bar here -->
+              <div class="hidden md:block">
+                <div class="relative">
+                  <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                  <input 
+                    type="text" 
+                    placeholder="Search..."
+                    class="pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 text-sm w-64"
+                  >
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="flex items-center space-x-3">
+        <!-- Search (Mobile) -->
+        @if (isMobile) {
+          <button class="h-9 w-9 flex items-center justify-center rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-200">
+            <i class="bx bx-search text-lg"></i>
+          </button>
+        }
+
+        <!-- Notifications -->
+        <div class="relative">
+          <button
+            (click)="toggleNotificationMenu()"
+            class="relative h-9 w-9 flex items-center justify-center rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-200"
+          >
+            <i class="bx bx-bell text-lg"></i>
+            <!-- Notification Badge -->
+            <span class="absolute -top-1 -right-1 h-4 w-4 bg-red-500 rounded-full flex items-center justify-center">
+              <span class="text-xs font-bold text-white">3</span>
+            </span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          @if (isNotificationMenuOpen()) {
+            <div class="absolute right-0 top-full mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+              <div class="p-4 border-b border-gray-100">
+                <h3 class="text-sm font-semibold text-gray-900">Notifications</h3>
+              </div>
+              <div class="max-h-64 overflow-y-auto">
+                @for (notification of notifications; track notification.id) {
+                  <div class="flex items-start space-x-3 p-4 hover:bg-gray-50 border-b border-gray-50 last:border-b-0">
+                    <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                      <i [class]="'bx ' + notification.icon + ' text-blue-600 text-sm'"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm text-gray-900">{{ notification.title }}</p>
+                      <p class="text-xs text-gray-500 truncate">{{ notification.message }}</p>
+                      <p class="text-xs text-gray-400 mt-1">{{ notification.time }}</p>
+                    </div>
+                  </div>
+                }
+              </div>
+              <div class="p-3 border-t border-gray-100">
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">View all notifications</button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Profile Dropdown -->
+        <div class="relative">
+          <button 
+            (click)="toggleProfileMenu()" 
+            class="flex items-center focus:outline-none h-9 w-9 rounded-full overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-200"
+          >
+            <ng-container *ngIf="user$ | async as u; else guestIcon">
+              <img 
+                [src]="u.photoURL || 'assets/default-avatar.png'"
+                class="h-full w-full object-cover" 
+                [alt]="u.displayName || 'User'"
+              />
+            </ng-container>
+            <ng-template #guestIcon>
+              <div class="h-full w-full bg-gradient-to-br from-gray-400 to-gray-500 flex items-center justify-center text-white font-medium text-xs">
+                JD
+              </div>
+            </ng-template>
+          </button>
+
+          <!-- Profile Menu -->
+          @if (isProfileMenuOpen()) {
+            <div class="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+              <!-- User Info Header -->
+              <div class="p-4 border-b border-gray-100" *ngIf="user$ | async as u">
+                  <p class="text-sm font-medium text-gray-900">{{ u.displayName || 'John Doe' }}</p>
+                  <p class="text-xs text-gray-500 truncate">{{ u.email || 'john@company.com' }}</p>
+              </div>
+              
+              <!-- Menu Items -->
+              <div class="py-1">
+                @for (item of profileMenuItems; track item.id) {
+                  <button
+                    (click)="selectProfileOption(item.id)"
+                    class="flex w-full items-center space-x-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-200"
+                    [class.text-red-600]="item.id === 'logout'"
+                    [class.hover:bg-red-50]="item.id === 'logout'"
+                  >
+                    <i 
+                      class="text-base"
+                      [class]="'bx ' + item.icon"
+                      [class.text-red-600]="item.id === 'logout'"
+                    ></i>
+                    <span>{{ item.label }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+
+    <!-- Click outside overlay for dropdowns -->
+    @if (isProfileMenuOpen() || isNotificationMenuOpen()) {
+      <div 
+        class="fixed inset-0 z-10" 
+        (click)="closeAllDropdowns()"
+      ></div>
+    }

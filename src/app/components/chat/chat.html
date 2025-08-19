@@ -1,0 +1,42 @@
+<div class="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4">
+  <h1 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-8 font-oxanium">
+    Gemini 1.5 Flash
+  </h1>
+
+  <div class="w-full max-w-2xl bg-white rounded-xl shadow-lg p-6 md:p-8">
+    <div class="flex flex-col md:flex-row gap-4 mb-6">
+      <input
+        type="text"
+        [(ngModel)]="prompt"
+        placeholder="Enter your prompt here..."
+        class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200"
+      />
+      <button
+        (click)="sendPrompt()"
+        [disabled]="loading()"
+        class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed"
+      >
+        Send Prompt
+      </button>
+    </div>
+
+    <div class="bg-gray-50 rounded-lg p-4 min-h-[150px] border border-gray-200 overflow-auto">
+      @if (loading()) {
+        <div class="flex items-center justify-center h-full text-gray-500">
+          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Loading...
+        </div>
+      } @else if (output()) {
+        <h3 class="text-xl font-semibold text-gray-700 mb-2">Output:</h3>
+        <p class="text-gray-600 leading-relaxed whitespace-pre-wrap">{{ output() }}</p>
+      } @else {
+        <div class="flex items-center justify-center h-full text-gray-400 italic">
+          Your generated text will appear here.
+        </div>
+      }
+    </div>
+  </div>
+</div>

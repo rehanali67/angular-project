@@ -1,0 +1,39 @@
+<div class=" flex justify-center gap-2 ">
+    <div class="font-nata max-w-[900px]">
+        <h1 class="text-5xl text-center">More Powerfull than Platinum</h1>
+        <p class="mt-4 text-center text-xl max-w-[800px] text-gray-500">Gain Complete command over your Company Expenses, Ensuring Absolute Transparency In Real-Time</p>
+    </div>
+    <br>
+ <!--Input Feild-->
+    <div class="mt-3 font-nata absolute bottom-[320px]">
+        <input type="text"
+        class="p-4 w-[450px] rounded-lg border"
+        placeholder="Enter your email">
+        <button class="border absolute px-6 py-3 rounded-lg top-1 right-1 border-black bg-slate-950 text-white  font-bold">
+            Apply Now
+        </button>
+        <p class="absolute pt-2">*We Never Use Any Email For Sales, Its Private</p>
+    </div>
+
+</div>
+    <div class="flex flex-row font-nata relative gap-28 mt-64 justify-center items-center">
+  <button (click)="prev()" class="text-4xl border p-5 mb-1 rounded-[50%]">&larr;</button>
+
+  <div id="carousel-container" class="flex gap-10 items-center">
+    <div
+      *ngFor="let item of items; let i = index"
+      class="relative border rounded-2xl w-[200px] h-[220px] transition-all duration-500 ease-in-out"
+      [ngClass]="{
+        'scale-150 mx-14 z-10': i === activeIndex,
+        'scale-100 opacity-70': i !== activeIndex
+      }"
+    >
+      <div class="w-full rounded-4xl">
+        <div [ngClass]="item.color + ' rounded-2xl h-24'"></div>
+      </div>
+      <h1 class="text-lg max-w-[170px] font-bold p-1">{{ item.title }}</h1>
+    </div>
+  </div>
+
+  <button (click)="next()" class="text-4xl border p-5 bg-slate-950 text-white mb-2 rounded-[50%]">&rarr;</button>
+</div>

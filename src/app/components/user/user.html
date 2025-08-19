@@ -1,0 +1,11 @@
+@defer (when loadProfile) {
+    <h2>Your profile</h2>
+    <ng-container [ngTemplateOutlet]="profileTemplate()" />
+    <ng-template #admin>This is the admin profile</ng-template>
+    <ng-template #basic>This is the user profile</ng-template>
+}
+@placeholder {
+    <h1>Click the button to load your profile</h1>
+}
+
+<button class="bg-slate-500 text-white py-2 px-4 rounded" (click)="loadProfile()">Load Profile</button>
